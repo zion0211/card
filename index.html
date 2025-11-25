@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>카드 플립 포트폴리오 템플릿</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: sans-serif;
+      background: #020617;
+      color: #e5e7eb;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 24px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .grid {
+      max-width: 960px;
+      margin: 0 auto 40px;
+      padding: 0 24px 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      perspective: 1000px;
+      cursor: pointer;
+      width: 300px;
+      height: 300px;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      padding-top: 100%; /* 비율 유지용 */
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+    }
+
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 16px 35px rgba(0,0,0,0.6);
+    }
+
+    .card-front {
+      background: linear-gradient(135deg, #0f172a, #1f2937);
+    }
+
+    .card-back {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      transform: rotateY(180deg);
+    }
+
+    .card-title {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    .card-text {
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 6px;
+    }
+
+    .card-1 
+    {
+      background-image:url(https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/27f241d289dd40d18d5528f71c551a01_9366/HANDBALL_TOP_X_MIKE_Black_JR7105_01_00_standard.jpg) ;
+      background-size: cover;
+    }
+
+        .card-2
+    {
+      background-image:url(https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/d0cbfed8e26441c19a9fabc91ed2ba38_9366/Black_KB5100_02_laydown_hover.jpg);
+      background-size: cover;
+    }
+
+        .card-3
+    {
+      background-image:url(https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/49d1b53655ed44ea8ebeac5b0022f433_9366/Black_FY6849_02_standard_hover.jpg);
+            background-size: cover;
+    }
+    
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>아디다스 판매상품</h1>
+    <p>각 카드를 클릭하면 앞/뒤가 뒤집힙니다. <br>
+     뒷면에 있는 설명을 확인해보세요.</p>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front card-1">
+        </div>
+        <div class="card-face card-back">
+          <div class="card-title">HANDBALL TOP X MIKE</div>
+          <div class="card-text">
+          검정색과 주황색의 조화로운 신발
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front card-2">
+        </div>
+        <div class="card-face card-back">
+          <div class="card-title">키즈용 스포츠웨어 우븐 소프트쉘 웜 팬츠</div>
+          <div class="card-text">
+          검정색 단색의 바지
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-face card-front card-3">
+        </div>
+        <div class="card-face card-back">
+          <div class="card-title">슈무포일 슬라이드</div>
+          <div class="card-text">
+          귀여운 캐릭터가 있는 슬리퍼
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 필요하면 카드 더 복붙해서 사용 -->
+  </div>
+
+  <script>
+    document.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("click", () => {
+        card.classList.toggle("flipped");
+      });
+    });
+  </script>
+</body>
+</html>
